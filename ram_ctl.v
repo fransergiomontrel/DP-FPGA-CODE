@@ -28,7 +28,10 @@ module ram_ctl_module #(
     reg [15:0] read_data;
     reg [2:0] delay;
     reg [17:0] count_cells;
-
+	 //Array of registers to store Addresses of flaw cells
+	 reg [17:0] faulty_cells [0:127];
+	 reg [6:0] count_faulty_cells;
+	 
     // Connection between registers and output signals
     assign we_n_out = we_n_reg;
     assign oe_n_out = oe_n_reg;
@@ -48,10 +51,11 @@ module ram_ctl_module #(
     localparam CHECK_CELL  = 4'b0101;
     localparam IDLE        = 4'b0110;
     
-
     reg [3:0] ram_ctl_state;
 
     wire [15:0] random_bus;
+	 
+	 integer i;
 
     random_16bit u_random_16bit (
         .clk(clk),
@@ -63,6 +67,13 @@ module ram_ctl_module #(
     always @(posedge clk or posedge reset) begin
 
         if (reset) begin
+		  
+		      count_faulty_cells <= 7'd0;
+            for (i = 0; i < 128; i = i + 1) begin
+		  
+                faulty_cells[i] <= 18'd0;
+	 
+            end		      
 
             we_n_reg <= 1'b1;
             oe_n_reg <= 1'b1;
@@ -136,7 +147,7 @@ module ram_ctl_module #(
                     delay <= delay + 3'd1;
 
                     // Await read time
-                    if (delay == 3'd2) begin
+                    if (delay == 3'd3) begin
 
                         read_data <= data_from_ram_in;
                         delay <= 3'd0;
@@ -157,17 +168,18 @@ module ram_ctl_module #(
                         addr_inc_write_reg <= 1'b1;
                         count_cells <= count_cells + 18'd1;
                         ram_ctl_state <= NEW_RANDOM;
+                        
+								if(count_faulty_cells < 128) begin
+								
+								    if (read_data != random_bus) begin
 
-                        if (read_data == random_bus) begin
+                                count_faulty_cells <=  count_faulty_cells + 7'd1;
+                                faulty_cells[count_faulty_cells] <= count_cells;
 
-                            // Cell OK
-
-                        end
-                        else begin
-
-                            // Cell error
-
-                        end
+                            end
+								
+								end
+                
 
                     end
                     else if (count_cells == (N_CELLS - 1)) begin
@@ -175,9 +187,6 @@ module ram_ctl_module #(
                         count_cells <= 18'd0;
 								addr_clr_reg <= 1'b1;
                         ram_ctl_state <= IDLE;
-
-                    end
-                    else begin
 
                     end
 

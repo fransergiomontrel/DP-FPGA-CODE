@@ -409,10 +409,10 @@ on the Quartus Prime software download page.
 	(drawing
 		(rectangle (rect 16 16 272 224))
 	)
-	(annotation_block (parameter)(rect 1096 368 1224 400))
+	(annotation_block (parameter)(rect 1096 360 1224 392))
 )
 (symbol
-	(rect 432 312 728 520)
+	(rect 360 352 656 560)
 	(text "ram_ctl_module" (rect 5 0 89 11)(font "Arial" ))
 	(text "inst4" (rect 8 192 32 204)(font "Intel Clear" ))
 	(port
@@ -507,7 +507,7 @@ on the Quartus Prime software download page.
 	(drawing
 		(rectangle (rect 16 16 280 192))
 	)
-	(annotation_block (parameter)(rect 432 280 629 310))
+	(annotation_block (parameter)(rect 360 320 557 350))
 )
 (connector
 	(pt 472 176)
@@ -559,31 +559,6 @@ on the Quartus Prime software download page.
 	(pt 1512 160)
 )
 (connector
-	(text "clk" (rect 386 336 400 348)(font "Intel Clear" ))
-	(pt 432 344)
-	(pt 408 344)
-)
-(connector
-	(text "rst" (rect 386 352 398 364)(font "Intel Clear" ))
-	(pt 432 360)
-	(pt 408 360)
-)
-(connector
-	(pt 736 472)
-	(pt 736 512)
-	(bus)
-)
-(connector
-	(pt 728 472)
-	(pt 736 472)
-	(bus)
-)
-(connector
-	(pt 736 512)
-	(pt 936 512)
-	(bus)
-)
-(connector
 	(text "clk" (rect 898 424 912 436)(font "Intel Clear" ))
 	(pt 936 432)
 	(pt 920 432)
@@ -592,4 +567,99 @@ on the Quartus Prime software download page.
 	(text "rst" (rect 898 440 910 452)(font "Intel Clear" ))
 	(pt 936 448)
 	(pt 920 448)
+)
+(connector
+	(text "clk" (rect 314 376 328 388)(font "Intel Clear" ))
+	(pt 360 384)
+	(pt 336 384)
+)
+(connector
+	(text "rst" (rect 314 392 326 404)(font "Intel Clear" ))
+	(pt 360 400)
+	(pt 336 400)
+)
+(connector
+	(pt 656 512)
+	(pt 936 512)
+	(bus)
+)
+(connector
+	(text "addr_clr" (rect 680 488 721 500)(font "Intel Clear" ))
+	(pt 656 496)
+	(pt 672 496)
+)
+(connector
+	(text "addr_clr" (rect 880 456 921 468)(font "Intel Clear" ))
+	(pt 936 464)
+	(pt 920 464)
+)
+(connector
+	(text "data_bus_out" (rect 680 472 746 484)(font "Intel Clear" ))
+	(pt 656 480)
+	(pt 672 480)
+)
+(connector
+	(text "data_bus_out" (rect 856 568 922 580)(font "Intel Clear" ))
+	(pt 936 576)
+	(pt 920 576)
+)
+(connector
+	(text "write_enable" (rect 680 456 742 468)(font "Intel Clear" ))
+	(pt 656 464)
+	(pt 672 464)
+)
+(connector
+	(text "write_enable" (rect 856 584 918 596)(font "Intel Clear" ))
+	(pt 936 592)
+	(pt 920 592)
+)
+(connector
+	(text "addr_inc_r" (rect 680 424 733 436)(font "Intel Clear" ))
+	(pt 656 432)
+	(pt 672 432)
+)
+(connector
+	(text "addr_inc_w" (rect 680 440 735 452)(font "Intel Clear" ))
+	(pt 656 448)
+	(pt 672 448)
+)
+(connector
+	(text "addr_inc_w" (rect 864 488 919 500)(font "Intel Clear" ))
+	(pt 936 496)
+	(pt 920 496)
+)
+(connector
+	(text "addr_inc_r" (rect 872 472 925 484)(font "Intel Clear" ))
+	(pt 936 480)
+	(pt 920 480)
+)
+(connector
+	(text "we_n" (rect 680 376 705 388)(font "Intel Clear" ))
+	(pt 656 384)
+	(pt 672 384)
+)
+(connector
+	(text "we_n" (rect 888 520 913 532)(font "Intel Clear" ))
+	(pt 936 528)
+	(pt 920 528)
+)
+(connector
+	(text "oe_n" (rect 680 392 703 404)(font "Intel Clear" ))
+	(pt 656 400)
+	(pt 672 400)
+)
+(connector
+	(text "oe_n" (rect 888 536 911 548)(font "Intel Clear" ))
+	(pt 936 544)
+	(pt 920 544)
+)
+(connector
+	(text "cs_n" (rect 680 408 702 420)(font "Intel Clear" ))
+	(pt 656 416)
+	(pt 672 416)
+)
+(connector
+	(text "cs_n" (rect 888 552 910 564)(font "Intel Clear" ))
+	(pt 936 560)
+	(pt 920 560)
 )
