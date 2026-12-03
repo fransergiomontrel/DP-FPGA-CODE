@@ -193,6 +193,7 @@ module ram_ctl_module #(
                 end
 
                 IDLE:
+					 
                 begin
 				        addr_clr_reg <= 1'b0;
                 end
