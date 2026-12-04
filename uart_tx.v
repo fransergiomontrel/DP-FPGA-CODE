@@ -2,7 +2,7 @@ module uart_tx (
     input  wire        clk,
     input  wire        rst,       // reset síncrono
     input  wire        start,     // inicia transmissão
-    input  wire [4607:0] data_in,   // dado paralelo
+    input  wire [27647:0] data_in,   // dado paralelo
     output reg         tx,        // saída serial
     output reg         done       // pulso de fim	 
 
@@ -13,10 +13,6 @@ module uart_tx (
 	 localparam GET_RESULTS_BYTE = 8'h40;//Get results byte
 	 localparam FRAME_SIZE = 8'd84;
 	 localparam END_BYTE = 8'h04;//End of frame byte
-	  
-    // Checksum only: 72 bytes -> 18 groups -> 6 -> 2 -> total.
-    // Four clock cycles of latency; data_in stays stable until transmission done.
-    // The checksum is consumed only after the header and all payload bytes.
     
 	  //To restart crc16 after one frame received
 	 reg crc_restart;
@@ -54,9 +50,9 @@ module uart_tx (
 	  
 );
 
-	 reg [9:0]  count_byte;
-    reg [4607:0] shift_reg;
-	 reg [4607:0] shift_reg_8;
+	 reg [11:0]  count_byte;
+    reg [27647:0] shift_reg;
+	 reg [27647:0] shift_reg_8;
 	 
     reg [3:0]  bit_cnt; // precisa contar até 32
 	 reg [9:0]  tx_freq_divider;// register to calculate boud rate = 100MHz/tx_freq_divider
@@ -85,12 +81,12 @@ module uart_tx (
     always @(posedge clk) begin
         if (rst) begin
 		  
-            shift_reg <= 4608'd0;
-				shift_reg_8 <= 4608'd0;
+            shift_reg <= 27648'd0;
+				shift_reg_8 <= 27648'd0;
             bit_cnt   <= 4'd0;
             tx        <= 1'b1;
             done      <= 1'b0;
-				count_byte <= 10'd0;
+				count_byte <= 12'd0;
 				tx_freq_divider <= 10'd0;
 				byte_to_send <= 8'h00;
 				start_8_ctl <= 1'b0;
@@ -254,9 +250,9 @@ module uart_tx (
 						  data_in_crc <= shift_reg_8[7:0];
 						  crc_en_reg <= 1'b1;
 						  
-						  if (count_byte == 7'd575) begin
+						  if (count_byte == 12'd3455) begin
 						  
-						      count_byte <= 10'd0;
+						      count_byte <= 12'd0;
 								byte_to_send <= reserved_1_reg;
 								
 					         start_8_ctl <= 1'b1;
@@ -266,7 +262,7 @@ module uart_tx (
 						  else begin
 						  
 						      //New start bit
-								count_byte <= count_byte + 10'd1;
+								count_byte <= count_byte + 12'd1;
 								tx <= 1'b0;
 								shift_reg_8 <= shift_reg_8 >> 8;
 								state_uart_tx <= START_BIT_SM;
